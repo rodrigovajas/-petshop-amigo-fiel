@@ -1,0 +1,256 @@
+/* =====================================================================
+   ESTILO.CSS - PetShop Amigo Fiel
+   Fase 2 - Estilos personalizados que complementam o Bootstrap 5.
+   Aqui ficam: paleta de cores do site, ajustes visuais do carrossel,
+   cards de produtos/serviços, formulário de cadastro e melhorias
+   de acessibilidade (foco visível, contraste, etc.).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. VARIÁVEIS DE COR (paleta do petshop)
+   Usar variáveis CSS facilita manter a identidade visual em todo o site,
+   bastando alterar o valor aqui para refletir em todas as páginas.
+--------------------------------------------------------------------- */
+:root {
+  --cor-primaria: #ff7a00;      /* laranja - cor principal da marca */
+  --cor-primaria-escura: #cc6200;
+  --cor-secundaria: #2e7d32;    /* verde - usado em detalhes e botões secundários */
+  --cor-fundo-claro: #fff8f0;   /* fundo levemente quente, agradável à leitura */
+  --cor-texto: #333333;
+}
+
+/* ---------------------------------------------------------------------
+   2. AJUSTES GERAIS DE PÁGINA
+--------------------------------------------------------------------- */
+body {
+  background-color: var(--cor-fundo-claro);
+  color: var(--cor-texto);
+  font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+}
+
+/* Garante que o rodapé sempre fique colado na base mesmo em páginas curtas */
+html, body {
+  min-height: 100%;
+}
+main {
+  min-height: 60vh; /* evita rodapé "subir" em páginas com pouco conteúdo */
+}
+
+/* ---------------------------------------------------------------------
+   3. CABEÇALHO E MARCA
+--------------------------------------------------------------------- */
+.navbar-brand img {
+  height: 48px;
+  margin-right: 8px;
+}
+
+.navbar-petshop {
+  background-color: var(--cor-primaria) !important;
+}
+
+.navbar-petshop .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.navbar-petshop .nav-link.active,
+.navbar-petshop .nav-link:hover {
+  text-decoration: underline;
+  color: #fff3e0 !important;
+}
+
+/* ---------------------------------------------------------------------
+   4. CARROSSEL (Bootstrap Carousel + ajustes próprios)
+--------------------------------------------------------------------- */
+.carousel-item img {
+  object-fit: cover;
+  height: 380px;
+  width: 100%;
+  filter: brightness(0.85); /* escurece um pouco a imagem para o texto se destacar */
+}
+
+.carousel-caption {
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+}
+
+.carousel-caption h2,
+.carousel-caption p {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------------------------------------------------------------------
+   5. CARDS DE PRODUTOS E SERVIÇOS
+--------------------------------------------------------------------- */
+.card-produto,
+.card-servico {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #eee;
+  height: 100%;
+}
+
+.card-produto:hover,
+.card-servico:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15);
+}
+
+.card-produto img,
+.card-servico img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.preco {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--cor-primaria-escura);
+}
+
+.badge-telebusca {
+  background-color: var(--cor-secundaria);
+}
+
+/* ---------------------------------------------------------------------
+   6. BOTÕES PERSONALIZADOS
+--------------------------------------------------------------------- */
+.btn-petshop {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-petshop:hover,
+.btn-petshop:focus {
+  background-color: var(--cor-primaria-escura);
+  border-color: var(--cor-primaria-escura);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------
+   7. RELÓGIO / DESTAQUE "ABERTO-FECHADO" (função temporal em JS)
+--------------------------------------------------------------------- */
+#status-loja {
+  font-weight: bold;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+#status-loja.aberto {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #28a745;
+}
+
+#status-loja.fechado {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #dc3545;
+}
+
+#relogio {
+  font-variant-numeric: tabular-nums; /* números com largura fixa, evita "tremor" no relógio */
+}
+
+/* ---------------------------------------------------------------------
+   8. FORMULÁRIO DE CADASTRO (cliente + pet + agendamento)
+--------------------------------------------------------------------- */
+fieldset.bloco-formulario {
+  border: 2px solid var(--cor-primaria);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+}
+
+fieldset.bloco-formulario legend {
+  font-weight: bold;
+  color: var(--cor-primaria-escura);
+  width: auto;
+  padding: 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.campo-invalido {
+  border-color: #dc3545 !important;
+}
+
+.mensagem-erro {
+  color: #dc3545;
+  font-size: 0.9rem;
+}
+
+/* Resumo dinâmico do agendamento, atualizado via JavaScript */
+#resumo-agendamento {
+  background-color: #fff3e0;
+  border: 1px dashed var(--cor-primaria);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ---------------------------------------------------------------------
+   9. ACESSIBILIDADE
+   - Foco bem visível ao navegar por teclado (Tab), essencial para quem
+     usa leitor de tela ou tem baixa visão e precisa identificar onde
+     está o cursor de navegação.
+   - Classe "skip-link" para permitir que o usuário pule direto para o
+     conteúdo principal, evitando repetir o menu em cada página.
+--------------------------------------------------------------------- */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+.nav-link:focus {
+  outline: 3px solid #0d6efd !important;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 2000;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+}
+
+/* Texto utilizado apenas por leitores de tela (visualmente oculto) */
+.visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------
+   10. RODAPÉ
+--------------------------------------------------------------------- */
+footer {
+  background-color: #2b2b2b;
+  color: #f1f1f1;
+  padding: 2rem 0;
+}
+
+footer a {
+  color: #ffd699;
+}
+
+footer a:hover {
+  color: #fff;
+}

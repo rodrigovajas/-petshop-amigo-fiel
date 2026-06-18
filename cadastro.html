@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro e Agendamento - PetShop Amigo Fiel</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- ===================== CABEÇALHO / MENU ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-petshop" aria-label="Menu principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center text-white fw-bold" href="index.html">
+          <i class="bi bi-paw-fill fs-3 me-2" aria-hidden="true"></i>
+          PetShop Amigo Fiel
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir/fechar menu de navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro e Agendamento</a></li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+  <main id="conteudo-principal" class="container my-5">
+    <h1 class="text-center mb-3">Cadastro de Cliente, Pet e Agendamento</h1>
+    <p class="lead text-center mb-2">
+      Preencha o formulário abaixo para cadastrar seus dados, os dados do seu pet e agendar o
+      serviço de banho e tosa.
+    </p>
+    <p class="text-center text-muted mb-5">
+      <i class="bi bi-info-circle" aria-hidden="true"></i>
+      Campos marcados com <span class="text-danger">*</span> são de preenchimento obrigatório.
+    </p>
+
+    <!-- Mensagem de sucesso exibida após o envio (tabindex para receber foco via JS, melhorando a acessibilidade) -->
+    <div
+      id="mensagem-sucesso-cadastro"
+      class="alert alert-success d-none"
+      role="alert"
+      tabindex="-1"
+    >
+      <i class="bi bi-check-circle" aria-hidden="true"></i>
+      Cadastro e agendamento enviados com sucesso! Em breve nossa equipe confirmará por e-mail
+      ou telefone. (Simulação: como este é um projeto acadêmico, nenhum dado é enviado a um
+      servidor real.)
+    </div>
+
+    <!-- O atributo novalidate desativa as mensagens padrão do navegador para que o JavaScript
+         controle a validação visual junto com as classes do Bootstrap (was-validated) -->
+    <form id="form-cadastro" action="#" method="post" novalidate>
+
+      <!-- ============================================================
+           BLOCO 1: DADOS DO CLIENTE (TUTOR DO PET)
+      ============================================================ -->
+      <fieldset class="bloco-formulario">
+        <legend><i class="bi bi-person-fill" aria-hidden="true"></i> Dados do Cliente</legend>
+
+        <div class="row g-3">
+          <!-- Nome completo: input text -->
+          <div class="col-md-6">
+            <label for="nome-cliente" class="form-label">Nome completo <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="nome-cliente"
+              name="nome-cliente"
+              placeholder="Digite seu nome completo"
+              required
+              minlength="3"
+            >
+            <div class="invalid-feedback">Informe seu nome completo (mínimo 3 letras).</div>
+          </div>
+
+          <!-- CPF: input text com máscara aplicada via JavaScript -->
+          <div class="col-md-6">
+            <label for="cpf" class="form-label">CPF <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="cpf"
+              name="cpf"
+              placeholder="000.000.000-00"
+              required
+              pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+              inputmode="numeric"
+            >
+            <div class="invalid-feedback">Informe um CPF válido no formato 000.000.000-00.</div>
+          </div>
+
+          <!-- Data de nascimento: input date -->
+          <div class="col-md-4">
+            <label for="data-nascimento" class="form-label">Data de nascimento <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="data-nascimento" name="data-nascimento" required>
+            <div class="invalid-feedback">Informe sua data de nascimento.</div>
+          </div>
+
+          <!-- Sexo: radio button -->
+          <div class="col-md-4">
+            <label class="form-label d-block">Sexo <span class="text-danger">*</span></label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="sexo" id="sexo-feminino" value="feminino" required>
+              <label class="form-check-label" for="sexo-feminino">Feminino</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="sexo" id="sexo-masculino" value="masculino">
+              <label class="form-check-label" for="sexo-masculino">Masculino</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="sexo" id="sexo-outro" value="outro">
+              <label class="form-check-label" for="sexo-outro">Outro</label>
+            </div>
+          </div>
+
+          <!-- Telefone: input text com máscara via JavaScript -->
+          <div class="col-md-4">
+            <label for="telefone" class="form-label">Telefone / WhatsApp <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="telefone"
+              name="telefone"
+              placeholder="(51) 99999-0000"
+              required
+              inputmode="numeric"
+            >
+            <div class="invalid-feedback">Informe um telefone válido com DDD.</div>
+          </div>
+
+          <!-- E-mail: input email -->
+          <div class="col-md-6">
+            <label for="email-cliente" class="form-label">E-mail <span class="text-danger">*</span></label>
+            <input
+              type="email"
+              class="form-control"
+              id="email-cliente"
+              name="email-cliente"
+              placeholder="seu@email.com"
+              required
+            >
+            <div class="invalid-feedback">Informe um e-mail válido.</div>
+          </div>
+
+          <!-- Endereço: input text -->
+          <div class="col-md-6">
+            <label for="endereco-cliente" class="form-label">Endereço completo <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="endereco-cliente"
+              name="endereco-cliente"
+              placeholder="Rua, número, bairro, cidade - UF"
+              required
+            >
+            <div class="invalid-feedback">Informe seu endereço completo.</div>
+          </div>
+
+          <!-- Checkbox: aceite de comunicação por e-mail/WhatsApp -->
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="aceite-contato" name="aceite-contato" value="sim">
+              <label class="form-check-label" for="aceite-contato">
+                Aceito receber lembretes de agendamento e novidades por e-mail/WhatsApp
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="aceite-termos" name="aceite-termos" value="sim" required>
+              <label class="form-check-label" for="aceite-termos">
+                Li e concordo com os termos de uso do petshop <span class="text-danger">*</span>
+              </label>
+              <div class="invalid-feedback">É necessário concordar com os termos para continuar.</div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ============================================================
+           BLOCO 2: DADOS DO PET
+      ============================================================ -->
+      <fieldset class="bloco-formulario">
+        <legend><i class="bi bi-emoji-smile-fill" aria-hidden="true"></i> Dados do Pet</legend>
+
+        <div class="row g-3">
+          <!-- Nome do pet: input text -->
+          <div class="col-md-6">
+            <label for="nome-pet" class="form-label">Nome do pet <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="nome-pet"
+              name="nome-pet"
+              placeholder="Ex.: Bidu"
+              required
+            >
+            <div class="invalid-feedback">Informe o nome do pet.</div>
+          </div>
+
+          <!-- Espécie: select -->
+          <div class="col-md-3">
+            <label for="especie-pet" class="form-label">Espécie <span class="text-danger">*</span></label>
+            <select class="form-select" id="especie-pet" name="especie-pet" required>
+              <option value="" selected disabled>Selecione</option>
+              <option value="cao">Cão</option>
+              <option value="gato">Gato</option>
+              <option value="outro">Outro</option>
+            </select>
+            <div class="invalid-feedback">Selecione a espécie do pet.</div>
+          </div>
+
+          <!-- Idade do pet: input number -->
+          <div class="col-md-3">
+            <label for="idade-pet" class="form-label">Idade (anos) <span class="text-danger">*</span></label>
+            <input
+              type="number"
+              class="form-control"
+              id="idade-pet"
+              name="idade-pet"
+              placeholder="Ex.: 3"
+              min="0"
+              max="30"
+              required
+            >
+            <div class="invalid-feedback">Informe uma idade entre 0 e 30 anos.</div>
+          </div>
+
+          <!-- Raça: input text -->
+          <div class="col-md-6">
+            <label for="raca-pet" class="form-label">Raça <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="raca-pet"
+              name="raca-pet"
+              placeholder="Ex.: Poodle, Vira-lata, Siamês..."
+              required
+            >
+            <div class="invalid-feedback">Informe a raça do pet (ou "Vira-lata" se não souber).</div>
+          </div>
+
+          <!-- Porte: radio button -->
+          <div class="col-md-6">
+            <label class="form-label d-block">Porte do pet <span class="text-danger">*</span></label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="porte-pet" id="porte-pequeno" value="pequeno" required>
+              <label class="form-check-label" for="porte-pequeno">Pequeno</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="porte-pet" id="porte-medio" value="medio">
+              <label class="form-check-label" for="porte-medio">Médio</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="porte-pet" id="porte-grande" value="grande">
+              <label class="form-check-label" for="porte-grande">Grande</label>
+            </div>
+          </div>
+
+          <!-- Observações: textarea -->
+          <div class="col-12">
+            <label for="observacoes-pet" class="form-label">Observações sobre o pet (opcional)</label>
+            <textarea
+              class="form-control"
+              id="observacoes-pet"
+              name="observacoes-pet"
+              rows="3"
+              placeholder="Ex.: alergias, comportamento agressivo, uso de medicamentos, etc."
+            ></textarea>
+          </div>
+
+          <!-- Checkbox: vacinação em dia -->
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="vacinas-em-dia" name="vacinas-em-dia" value="sim">
+              <label class="form-check-label" for="vacinas-em-dia">
+                Confirmo que as vacinas do meu pet estão em dia
+              </label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ============================================================
+           BLOCO 3: ESCOLHA DO SERVIÇO E AGENDAMENTO
+      ============================================================ -->
+      <fieldset class="bloco-formulario">
+        <legend><i class="bi bi-calendar2-week-fill" aria-hidden="true"></i> Serviço e Agendamento</legend>
+
+        <div class="row g-3">
+          <!-- Serviço desejado: radio button -->
+          <div class="col-md-6">
+            <label class="form-label d-block">Serviço desejado <span class="text-danger">*</span></label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="servico" id="servico-banho" value="Banho" required>
+              <label class="form-check-label" for="servico-banho">
+                <i class="bi bi-droplet-half" aria-hidden="true"></i> Banho
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="servico" id="servico-tosa" value="Tosa">
+              <label class="form-check-label" for="servico-tosa">
+                <i class="bi bi-scissors" aria-hidden="true"></i> Tosa
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="servico" id="servico-banho-tosa" value="Banho e Tosa">
+              <label class="form-check-label" for="servico-banho-tosa">
+                <i class="bi bi-stars" aria-hidden="true"></i> Banho e Tosa (combo)
+              </label>
+            </div>
+          </div>
+
+          <!-- Forma de agendamento: radio button -->
+          <div class="col-md-6">
+            <label class="form-label d-block">Forma de agendamento <span class="text-danger">*</span></label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="forma-agendamento" id="forma-telebusca" value="telebusca" required>
+              <label class="form-check-label" for="forma-telebusca">
+                <i class="bi bi-truck" aria-hidden="true"></i> Tele-busca (buscamos seu pet em casa)
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="forma-agendamento" id="forma-entrega-local" value="entrega-local">
+              <label class="form-check-label" for="forma-entrega-local">
+                <i class="bi bi-shop" aria-hidden="true"></i> Entrega do pet no local pelo tutor
+              </label>
+            </div>
+
+            <!-- Campo de endereço de busca, exibido apenas quando "Tele-busca" é selecionada (controlado via JS) -->
+            <div id="bloco-endereco-busca" class="mt-2 d-none">
+              <label for="endereco-busca" class="form-label">Endereço para a tele-busca</label>
+              <input
+                type="text"
+                class="form-control"
+                id="endereco-busca"
+                name="endereco-busca"
+                placeholder="Informe o endereço onde o pet será buscado"
+              >
+            </div>
+          </div>
+
+          <!-- Calendário: input date -->
+          <div class="col-md-6">
+            <label for="data-agendamento" class="form-label">
+              <i class="bi bi-calendar3" aria-hidden="true"></i> Data do agendamento <span class="text-danger">*</span>
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              id="data-agendamento"
+              name="data-agendamento"
+              required
+            >
+            <div class="invalid-feedback">Escolha uma data válida (não é possível agendar em datas passadas).</div>
+          </div>
+
+          <!-- Horário: input time -->
+          <div class="col-md-6">
+            <label for="hora-agendamento" class="form-label">
+              <i class="bi bi-clock" aria-hidden="true"></i> Horário do agendamento <span class="text-danger">*</span>
+            </label>
+            <input
+              type="time"
+              class="form-control"
+              id="hora-agendamento"
+              name="hora-agendamento"
+              min="08:00"
+              max="18:00"
+              required
+            >
+            <div class="invalid-feedback">Escolha um horário entre 08:00 e 18:00.</div>
+            <div class="form-text">Atendemos de segunda a sexta, das 08h às 18h, e sábado das 08h às 14h.</div>
+          </div>
+        </div>
+
+        <!-- Resumo dinâmico do agendamento, atualizado em tempo real via JavaScript -->
+        <div id="resumo-agendamento" class="mt-4" aria-live="polite">
+          <strong>Resumo do seu agendamento:</strong><br>
+          Serviço: não selecionado<br>
+          Forma: não selecionada<br>
+          Data: não selecionada &nbsp;&nbsp; Horário: não selecionado
+        </div>
+      </fieldset>
+
+      <!-- Botões de envio -->
+      <div class="text-center mb-5">
+        <button type="submit" class="btn btn-petshop btn-lg me-2">
+          <i class="bi bi-send-check" aria-hidden="true"></i> Enviar Cadastro e Agendamento
+        </button>
+        <button type="reset" class="btn btn-outline-secondary btn-lg">
+          <i class="bi bi-eraser" aria-hidden="true"></i> Limpar formulário
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <h2 class="h5 text-white">PetShop Amigo Fiel</h2>
+          <p class="mb-1">&copy; 2026 - Todos os direitos reservados.</p>
+          <p class="mb-1">Desenvolvido por: Rodrigo Vajas</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <p class="mb-1"><i class="bi bi-geo-alt" aria-hidden="true"></i> Rua dos Animais, 123 - Porto Alegre, RS</p>
+          <p class="mb-1"><i class="bi bi-telephone" aria-hidden="true"></i> (51) 99999-0000</p>
+          <p class="mb-1"><i class="bi bi-envelope" aria-hidden="true"></i> contato@amigofiel.com.br</p>
+        </div>
+      </div>
+      <nav aria-label="Menu de navegação do rodapé">
+        <a href="index.html">Início</a> |
+        <a href="produtos.html">Produtos</a> |
+        <a href="servicos.html">Serviços</a> |
+        <a href="cadastro.html">Cadastro e Agendamento</a> |
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
